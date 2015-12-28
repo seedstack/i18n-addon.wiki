@@ -129,6 +129,20 @@ paths:
             type: array
             items:
               $ref: '#/definitions/Key'
+    post:
+      description: 'Creates a new key.'
+      parameters:
+        - name: key
+          in: body
+          description: key to create
+          required: true
+          schema:
+            $ref: '#/definitions/Key'
+      tags:
+        - Key
+      responses:
+        '201':
+          description: Key created
   '/keys/{id}':
     get:
       description: 'Returns a key based on its ID.'
@@ -141,8 +155,25 @@ paths:
       tags:
         - Key
       responses:
-        '201':
-          description: Translation updated
+        '200':
+          description: Key
+          schema:
+              $ref: '#/definitions/Key'
+        '404':
+          description: Key not found
+    delete:
+      description: 'Deletes a key based on its ID.'
+      parameters:
+        - name: id
+          in: path
+          description: key ID.
+          required: true
+          type: string
+      tags:
+        - Key
+      responses:
+        '204':
+          description: Key deleted
           schema:
               $ref: '#/definitions/Key'
         '404':
@@ -226,4 +257,13 @@ definitions:
       description:
         type: string
         description: The key description
+      _links:
+        type: object
+        properties:
+          default-translation:
+            type: string
+            description: The default translation
+          translation:
+            type: string
+            description: The translation in a given locale
 ```
