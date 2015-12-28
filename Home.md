@@ -1,4 +1,4 @@
-# REST API
+## Swagger API
 
 ```
 swagger: '2.0'
